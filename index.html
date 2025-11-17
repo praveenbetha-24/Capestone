@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexora</title>
+    <style>
+        :root{
+    --bg-900:#060606;
+    --bg-800:#0b0b0b;
+    --panel:#0f0f10;
+    --red-500:#ff2b2b;
+    --red-700:#b81818;
+    --gold:#d4af37;
+    --muted:#9b9b9b;
+    --glass: rgba(255,255,255,0.03);
+}
+
+/* Global */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(255,43,43,0.03), transparent 6%),
+        radial-gradient(800px 400px at 90% 90%, rgba(212,175,55,0.02), transparent 6%),
+        linear-gradient(180deg, var(--bg-900), var(--bg-800));
+    color:#eaeaea;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+    padding-bottom:80px;
+}
+
+/* Header */
+.header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    padding:18px 36px;
+    position:sticky;
+    top:0;
+    z-index:50;
+    background: linear-gradient(180deg, rgba(11,11,11,0.6), rgba(11,11,11,0.35));
+    border-bottom:1px solid rgba(212,175,55,0.08);
+    backdrop-filter: blur(6px);
+}
+.logo{
+    font-weight:800;
+    font-size:1.35rem;
+    letter-spacing:1px;
+    color:var(--gold);
+    text-shadow: 0 2px 12px rgba(212,175,55,0.08);
+}
+.navbar{
+    display:flex;
+    gap:18px;
+    align-items:center;
+}
+.navbar a{
+    color:var(--muted);
+    text-decoration:none;
+    padding:8px 12px;
+    border-radius:6px;
+    transition: all .18s ease;
+    font-weight:600;
+}
+.navbar a:hover{
+    color:#fff;
+    background: linear-gradient(90deg, rgba(255,43,43,0.07), rgba(212,175,55,0.03));
+    box-shadow: 0 6px 24px rgba(255,43,43,0.06);
+    transform:translateY(-2px);
+}
+
+/* HERO */
+.hero{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:72px 20px;
+    text-align:center;
+    position:relative;
+    overflow:visible;
+}
+.hero-content{
+    max-width:1100px;
+    padding:36px;
+}
+.hero h1{
+    font-size:3.2rem;
+    margin:0 0 12px 0;
+    letter-spacing:-1px;
+    background: linear-gradient(90deg, var(--red-500), var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 8px 30px rgba(255,43,43,0.06);
+}
+.hero p{
+    color:var(--muted);
+    font-size:1.05rem;
+    margin:0 0 18px 0;
+}
+.btn{
+    display:inline-block;
+    background: linear-gradient(180deg, var(--red-500), var(--red-700));
+    color:#fff;
+    padding:12px 18px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:700;
+    box-shadow: 0 8px 30px rgba(177,28,28,0.18), 0 0 0 2px rgba(212,175,55,0.06) inset;
+    border:1px solid rgba(212,175,55,0.06);
+    transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover{ transform:translateY(-3px); box-shadow: 0 12px 48px rgba(177,28,28,0.28), 0 0 0 3px rgba(212,175,55,0.09) inset; }
+
+/* FEATURES */
+.features{
+    padding:56px 20px;
+    max-width:1100px;
+    margin:0 auto;
+}
+.features h2{
+    color:var(--gold);
+    margin:0 0 20px 0;
+    letter-spacing:1px;
+}
+.feature-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+    gap:18px;
+}
+.feature-card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+    border:1px solid rgba(212,175,55,0.06);
+    padding:18px;
+    border-radius:12px;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+    transition: transform .14s ease, box-shadow .14s ease;
+    position:relative;
+    overflow:hidden;
+}
+.feature-card::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    width:6px;
+    height:100%;
+    background: linear-gradient(180deg, var(--gold), rgba(212,175,55,0.6));
+    border-top-left-radius:12px;
+    border-bottom-left-radius:12px;
+    opacity:0.95;
+}
+.feature-card h3{ margin:0 0 8px 0; }
+.feature-card p{ margin:0; color:var(--muted); font-size:0.98rem; }
+.feature-card:hover{ transform:translateY(-6px); box-shadow: 0 18px 60px rgba(0,0,0,0.7); }
+
+/* VIDEO STYLING - gaming focused */
+.video-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+    gap:18px;
+    margin-top:28px;
+}
+.video-wrapper{
+    position:relative;
+    border-radius:12px;
+    overflow:hidden;
+    border:2px solid rgba(212,175,55,0.08);
+    background:linear-gradient(180deg, #000, rgba(17,0,0,0.4));
+    box-shadow:
+        0 10px 40px rgba(177,28,28,0.14),
+        0 4px 18px rgba(0,0,0,0.6),
+        0 0 36px rgba(212,175,55,0.03) inset;
+    transition: transform .12s ease, box-shadow .12s ease;
+    aspect-ratio: 16/9;
+}
+.video-wrapper:hover{ transform:translateY(-6px); box-shadow: 0 18px 60px rgba(177,28,28,0.22); }
+
+/* native video element */
+.video-wrapper video{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+    background:#000;
+}
+
+/* overlay for large play CTA and meta */
+.video-overlay{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    padding:14px;
+    pointer-events:none;
+}
+.play-cta{
+    pointer-events:auto;
+    background: linear-gradient(90deg, rgba(255,43,43,0.14), rgba(212,175,55,0.08));
+    color:#fff;
+    padding:8px 12px;
+    border-radius:999px;
+    font-weight:700;
+    display:inline-flex;
+    gap:10px;
+    align-items:center;
+    backdrop-filter: blur(6px);
+    border:1px solid rgba(212,175,55,0.08);
+    box-shadow: 0 6px 20px rgba(177,28,28,0.16);
+    font-size:0.95rem;
+}
+.play-cta .icon{
+    width:18px; height:18px;
+    display:inline-block;
+    background: conic-gradient(from 90deg at 50% 50%, var(--gold), var(--red-500));
+    mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="white" d="M8 5v14l11-7z"/></svg>') center/contain no-repeat;
+    -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="white" d="M8 5v14l11-7z"/></svg>') center/contain no-repeat;
+}
+
+/* meta chip */
+.video-meta{
+    pointer-events:none;
+    color:var(--muted);
+    font-size:0.92rem;
+    background: rgba(0,0,0,0.45);
+    padding:8px 10px;
+    border-radius:8px;
+    border:1px solid rgba(255,255,255,0.02);
+}
+
+/* small labels for resolution / live tags */
+.badge{
+    display:inline-block;
+    font-weight:700;
+    font-size:0.78rem;
+    color:#0b0b0b;
+    background: linear-gradient(90deg, var(--gold), rgba(212,175,55,0.9));
+    padding:6px 8px;
+    border-radius:6px;
+    margin-left:8px;
+}
+
+/* Footer */
+.footer{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    padding:12px 20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(180deg, rgba(11,11,11,0.85), rgba(11,11,11,0.95));
+    border-top:1px solid rgba(212,175,55,0.06);
+    color:var(--muted);
+    font-size:0.95rem;
+}
+
+/* RESPONSIVE */
+@media (max-width:720px){
+    .hero h1{ font-size:2.2rem }
+    .header{ padding:12px 18px }
+    .hero{ padding:42px 14px }
+}
+
+/* Accessibility preference */
+@media (prefers-reduced-motion: reduce){
+    .btn, .feature-card, .video-wrapper, .navbar a, .hero h1 { transition:none !important; transform:none !important; }
+}
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">Nexora</div>
+        <nav class="navbar">
+            <a href="#">Home</a>
+            <a href="#">Features</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Nexora</h1>
+            <p>Your next-generation digital experience starts here.</p>
+            <a class="btn" href="#">Explore More</a>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+        <h2>Our Features</h2>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>Fast</h3>
+                <p>Experience lightning-fast performance built for efficiency.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Smart</h3>
+                <p>Designed to simplify workflows using intelligent systems.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Secure</h3>
+                <p>Your data is protected using advanced security standards.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2025 Nexora. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
+
